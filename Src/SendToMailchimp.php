@@ -16,13 +16,16 @@ class SendToMailchimp
 	public function __construct($data)
 	{
 		if(!isset($data['email'])) return;
-		if (FormConfig::sync_to_mailchimp()) {
+		if (FormConfig::sync_to_mailchimp() && FormConfig::is_ready()) {
 			$this->list_id = FormConfig::mailchimp_list();
 			$this->access_token = FormConfig::mailchimp_secret();
 		} else {
 			return;
 		}
-		$this->res = $this->send_to_mailchimp($data);
+		$this->send_to_mailchimp($data);
+		if($this->res === 0) {
+			error_log('Mailchimp: ' . $data['email'] . ' not added. An unknown error occurred');
+		}
 	}
 
 	//API interrogator
