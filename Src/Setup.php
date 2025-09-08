@@ -1,13 +1,11 @@
 <?php
 
-namespace BasicForm\Src;
+namespace BasicForm;
+
 class Setup {
 
 	public function __construct()
 	{
-		require_once plugin_dir_path(__DIR__) . 'SendToMailchimp.php';
-		require_once plugin_dir_path( __DIR__ ) . 'FormShortcode.php';
-
 		\add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_assets' ] );
 	}
 

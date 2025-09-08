@@ -1,6 +1,6 @@
 <?php
 
-namespace BasicForm\Src;
+namespace BasicForm;
 
 use BasicForm\Admin\FormConfig;
 

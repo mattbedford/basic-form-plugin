@@ -1,6 +1,6 @@
 <?php
 
-namespace BasicForm\Src;
+namespace BasicForm;
 
 use BasicForm\Src\SendToMailchimp;
 use BasicForm\Admin\FormConfig;

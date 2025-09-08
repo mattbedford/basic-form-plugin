@@ -13,10 +13,10 @@ if (file_exists(__DIR__ . '/vendor/autoload.php')) {
 	require_once __DIR__ . '/vendor/autoload.php';
 }
 
-use BasicForm\Src\Setup;
+use BasicForm\Setup;
+use BasicForm\FormShortcode;
 use BasicForm\Admin\AdminPage;
 use BasicForm\Admin\FormConfig;
-use BasicForm\Src\FormShortcode;
 
 
 
