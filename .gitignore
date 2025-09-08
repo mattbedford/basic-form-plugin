@@ -170,3 +170,17 @@ dist
 .pnp.*
 env.php
 /env.php
+/vendor/
+
+
+# Ignore Composer lock only if not distributing specific versions
+composer.lock
+
+# Ignore vendor during dev *but keep it in release builds*
+/vendor/
+
+# Ignore system/editor junk
+.idea/
+.vscode/
+.DS_Store
+*.log

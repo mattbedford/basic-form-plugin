@@ -1,0 +1,23 @@
+{
+    "name": "mbdev/basic-form-plugin",
+    "description": "A simple but configurable form for WordPress installs. Supports redirects and Google reCAPTCHA.",
+    "type": "project",
+    "license": "UNLICENSED",
+    "require": {
+        "php": "^8.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "BasicForm\\": "Src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Matt Bedford",
+            "email": "matt@mattbedford.com"
+        }
+    ],
+    "scripts": {
+        "dev": "composer dump-autoload"
+    }
+}
