@@ -2,18 +2,27 @@
 
 namespace BasicForm\Src;
 
+use BasicForm\Admin\FormConfig;
+
 class SendToMailchimp
 {
 
-	private string $access_token = 'XXXXXX';
-	private string $list_id = 'XXXXXX';
+	private string $access_token = '';
+	private string $list_id = '';
 	private string $base = 'https://us3.api.mailchimp.com/3.0/';
+	public int $res = 0;
 
 
 	public function __construct($data)
 	{
 		if(!isset($data['email'])) return;
-		$this->send_to_mailchimp($data);
+		if (FormConfig::sync_to_mailchimp()) {
+			$this->list_id = FormConfig::mailchimp_list();
+			$this->access_token = FormConfig::mailchimp_secret();
+		} else {
+			return;
+		}
+		$this->res = $this->send_to_mailchimp($data);
 	}
 
 	//API interrogator
@@ -54,16 +63,16 @@ class SendToMailchimp
 
 
 	//Prep for API call to MC. Expects a data array with "email" field included.
-	private function send_to_mailchimp( $data ) {
+	private function send_to_mailchimp( array $data ): void
+	{
 		$list_id = $this->list_id;
 		$method = "PUT";
 		$endpoint = 'lists/' . $list_id . '/members/' . md5(strtolower($data['email']));
 		$response = $this->callAPI($method, $endpoint, json_encode($data));
 		$response = json_decode($response);
 		if(isset($response->id)) {
-			return 0;
+			$this->res = 1;
 		}
-		return 1;
 	}
 
 }

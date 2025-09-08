@@ -3,11 +3,12 @@
 namespace BasicForm\Src;
 
 use BasicForm\Src\SendToMailchimp;
+use BasicForm\Admin\FormConfig;
 
 class FormShortcode {
 
-	private string $recaptcha_secret = 'xxxxxxxx';
-	private string $recaptcha_site_key = 'xxxxxxxx';
+	private string $recaptcha_secret = '';
+	private string $recaptcha_site_key = '';
 
 	/** @var array */
 
@@ -21,6 +22,15 @@ class FormShortcode {
 
 	public function render_form(): string
 	{
+
+		if (!FormConfig::is_ready()) {
+			FormConfig::maybe_show_admin_warning();
+			return '<p>Form is not available. Please contact the site administrator.</p>';
+		}
+
+		$this->recaptcha_secret = FormConfig::recaptcha_secret();
+		$this->recaptcha_site_key = FormConfig::recaptcha_site();
+
 		$fields = [
 			'name'     => isset($_POST['name'])     ? sanitize_text_field($_POST['name'])     : '',
 			'surname'  => isset($_POST['surname'])  ? sanitize_text_field($_POST['surname'])  : '',
@@ -85,15 +95,27 @@ class FormShortcode {
 		];
 
 		$referer = wp_get_referer() ?: home_url( '/' );
+		$notify_emails = FormConfig::notify_emails();
+		if( is_array($notify_emails) ) $notify_emails = implode(',', $notify_emails);
 		wp_mail(
-			'xxxx@xxxx.xxx',
+			$notify_emails,
 			'New Form Submission',
-			"Name: {$data['name']}\nSurname: {$data['surname']}\nEmail: {$data['email']}\nPostcode: {$data['postcode']}"
+			"New form submission from website.\nName: {$data['name']}\nSurname: {$data['surname']}\nEmail: {$data['email']}\nPostcode: {$data['postcode']}"
 		);
 
-		new SendToMailchimp($data);
+		if (FormConfig::sync_to_mailchimp()) {
+			new SendToMailchimp( $data );
+		}
+		if(FormConfig::should_redirect()) {
+			$url = (string) FormConfig::redirect_url();
+			wp_safe_redirect($url);
+			exit;
+		}
 
-		wp_safe_redirect( site_url() . '/some-interesting-page/' );
+		// All OK, let's return to avoid form-already-submitted errors
+		// Redirect back with success flag
+		$back = $this->redirect_target();
+		wp_safe_redirect(add_query_arg('form_submitted', '1', $back));
 		exit;
 	}
 
