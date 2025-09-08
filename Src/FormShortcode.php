@@ -2,6 +2,8 @@
 
 namespace BasicForm\Src;
 
+use BasicForm\Src\SendToMailchimp;
+
 class FormShortcode {
 
 	private string $recaptcha_secret = 'xxxxxxxx';
@@ -89,8 +91,7 @@ class FormShortcode {
 			"Name: {$data['name']}\nSurname: {$data['surname']}\nEmail: {$data['email']}\nPostcode: {$data['postcode']}"
 		);
 
-		require_once dirname(__DIR__) . '/Src/SendToMailchimp.php';
-		new \BasicForm\Src\SendToMailchimp($data);
+		new SendToMailchimp($data);
 
 		wp_safe_redirect( site_url() . '/some-interesting-page/' );
 		exit;
