@@ -13,7 +13,7 @@ if (file_exists(__DIR__ . '/vendor/autoload.php')) {
 	require_once __DIR__ . '/vendor/autoload.php';
 }
 
-use BasicForm\Src\BasicFormPlugin;
+use BasicForm\Src\Setup;
 use BasicForm\Admin\AdminPage;
 use BasicForm\Admin\FormConfig;
 use BasicForm\Src\FormShortcode;
@@ -21,7 +21,7 @@ use BasicForm\Src\FormShortcode;
 
 
 add_action('init', static function() {
-	new BasicFormPlugin();
+	new Setup();
 	new FormShortcode();
 	AdminPage::init();
 	FormConfig::maybe_show_admin_warning();

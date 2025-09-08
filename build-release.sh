@@ -33,4 +33,7 @@ cd "$BUILD_DIR" || exit
 zip -r "../$ZIP_NAME" "$PLUGIN_SLUG"
 cd - >/dev/null || exit
 
+# === CLEAN PREVIOUS BUILD ===
+rm -rf "$BUILD_DIR"
+
 echo "✅ Done. Release zip created: $ZIP_NAME"

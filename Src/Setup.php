@@ -1,7 +1,7 @@
 <?php
 
 namespace BasicForm\Src;
-class BasicFormPlugin {
+class Setup {
 
 	public function __construct()
 	{
